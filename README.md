@@ -15,7 +15,13 @@
 
 ---
 
-ReefEye brings reef photographs, model predictions, and human review into one workspace. It combines a Vision Transformer classifier with interactive image inspection, Grad-CAM explanations, confidence-based review, and structured survey records.
+ReefEye helps reef survey reviewers classify sampled points in underwater photos, inspect model explanations, and confirm or correct labels before exporting survey records.
+
+![ReefEye workspace showing coral predictions and review flags on a 25-point image grid](docs/images/ai-analysis.png)
+
+**On six held-out dive sites**, ViT-B/16 reached **0.753 macro F1** with per-class sampling and **0.649 macro F1** with uniform sampling. In the uniform test view, predictions above the calibrated threshold were **91.6% accurate** and covered **81.4%** of sampled points. The remaining **18.6%** were flagged for human review.
+
+[Full evaluation](#10-performance-metrics) · [Model card](docs/MODEL_CARD.md) · [Run locally](#11-installation-and-setup)
 
 ## Table of Contents
 
@@ -57,12 +63,6 @@ ReefEye is a full-stack application with three connected layers:
 The core workspace relationship is **Site → Survey → Photographs → Sampled Points → Review Decisions**.
 
 The React frontend manages the workspace and visualization. The FastAPI backend runs the trained model. IndexedDB persists photographs, analysis results, and review decisions within the current browser and origin.
-
-### Application preview
-
-![ReefEye AI analysis with a 25-point sampling grid and confidence-guided review](docs/images/ai-analysis.png)
-
-*Interactive point classification with survey information, calibrated confidence, and review flags.*
 
 ## 3. Implemented Features
 
